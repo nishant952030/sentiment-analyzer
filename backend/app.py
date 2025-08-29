@@ -4,9 +4,10 @@ import os
 from textblob import TextBlob
 from werkzeug.utils import secure_filename
 import pandas as pd
+from flask_cors import CORS
 
 app = Flask(__name__)
-
+CORS(app)
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model", "sentiment_model.pkl")
 VECTORIZER_PATH = os.path.join(os.path.dirname(__file__), "model", "vectorizer.pkl")
 
@@ -17,8 +18,6 @@ if os.path.exists(MODEL_PATH) and os.path.exists(VECTORIZER_PATH):
         model = pickle.load(f)
     with open(VECTORIZER_PATH, "rb") as f:
         vectorizer = pickle.load(f)
-
-
 
 
 @app.route("/")

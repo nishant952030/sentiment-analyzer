@@ -1,0 +1,9 @@
+# Ignore Python dependencies
+venv/
+.env/
+__pycache__/
+*.pyc
+
+# Common pip files
+pip-log.txt
+pip-delete-this-directory.txt
